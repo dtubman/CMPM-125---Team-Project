@@ -5,7 +5,8 @@
 	Should explain the context / narrative exposition of the game. Maybe we play as a nanobot/program given to near-braindead patients. Let's workshop it! Should end with perspective entering the brain to lead into first level.
 
 3) Hippocampus
-	First level, should center around human memory with things like maze-changing mechanics. Can include a cutscene on level completion. Should end with a transition room that will be the same transition room that starts the Cerebellum scene (to make the map feel seamless).
+	First level, should center around human memory with things like maze-changing mechanics. Can include a cutscene on level completion.
+	Should end with a transition room that will be the same transition room that starts the Cerebellum scene (to make the map feel seamless).
 
 4) Cerebellum
 	Second level, should start with the transition room from the Hippocampus, and then focus on human motor function with wonky controls mechanics. Can include a cutscene on level completion. Should end with a transition room that the Amygdala scene will start with.
