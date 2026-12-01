@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using static UnityEngine.GraphicsBuffer;
 
 public class Camera : MonoBehaviour
 {
@@ -10,6 +9,8 @@ public class Camera : MonoBehaviour
     [SerializeField] private float sensitivity = 0.15f;
     [SerializeField] private float minPitch = -30f;
     [SerializeField] private float maxPitch = 70f;
+
+    public bool invertMouse = false;
 
     private float yaw;
     private float pitch = 15f;
@@ -31,6 +32,8 @@ public class Camera : MonoBehaviour
     void LateUpdate()
     {
         Vector2 mouse = Mouse.current.delta.ReadValue();
+        if (invertMouse) mouse = -mouse;
+
         yaw += mouse.x * sensitivity;
         pitch -= mouse.y * sensitivity;
         pitch = Mathf.Clamp(pitch, minPitch, maxPitch);
