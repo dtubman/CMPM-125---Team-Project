@@ -18,7 +18,7 @@ public class PlayerController : MonoBehaviour
     private void Start()
     {
         cc = GetComponent<CharacterController>();
-        pi = GetComponent<PlayerInput>();
+        pi = InputManager.Instance.PlayerInput;
         moveAction = pi.actions["Move"];
         lookAction = pi.actions["Look"];
         camera = transform.Find("Main Camera").gameObject;
