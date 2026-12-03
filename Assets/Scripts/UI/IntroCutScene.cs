@@ -6,7 +6,7 @@ using System.Collections;
 public class IntroCutScene : MonoBehaviour
 {
     public TMP_Text introText;
-    private float fadeTime = 10f;
+    private float fadeTime = 5f;
     private float readTime = 5f;
     public string nextScene = "3_Hippocampus";
 
