@@ -1,5 +1,7 @@
 using UnityEngine;
 
+//I used Claude to help make this script
+
 public class Checkpoint : MonoBehaviour
 {
     [SerializeField] private Transform spawnPoint;

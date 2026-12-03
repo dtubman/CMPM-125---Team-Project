@@ -1,6 +1,8 @@
 using System.Collections;
 using UnityEngine;
 
+//I used Claude to help make this script
+
 public class CubePatrol : MonoBehaviour
 {
     [SerializeField] private Transform[] waypoints;
