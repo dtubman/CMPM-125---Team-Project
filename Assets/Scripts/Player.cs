@@ -51,10 +51,10 @@ public class Player : MonoBehaviour
 
         bool jumpPressed = jumpAction.action.WasPressedThisFrame();
 
-        if (inDelayZone) // Used Claude for this delay part.
-        {
-            StartCoroutine(MoveLater(moveInput));
+        StartCoroutine(MoveLater(moveInput));
 
+        if (inDelayZone)
+        {
             if (jumpPressed)
                 StartCoroutine(JumpLater());
 
