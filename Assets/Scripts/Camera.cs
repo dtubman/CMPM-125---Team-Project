@@ -21,6 +21,8 @@ public class Camera : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         yaw = target.eulerAngles.y;
+
+        sensitivity = PlayerPrefs.GetFloat("Sensitivity", sensitivity);
     }
 
     // Update is called once per frame

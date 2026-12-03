@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
+    path: Assets/Scenes/1_Main Menu.unity
+    guid: 250b23e908687409085f244a2cc75a57
+  - enabled: 1
     path: Assets/Scenes/4_Cerebellum.unity
     guid: 5131e27e00ce04a349b27a518afb1bbf
   - enabled: 1
