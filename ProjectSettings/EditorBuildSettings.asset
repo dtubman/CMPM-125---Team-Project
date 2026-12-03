@@ -12,10 +12,19 @@ EditorBuildSettings:
     path: Assets/Scenes/1_Main Menu.unity
     guid: 250b23e908687409085f244a2cc75a57
   - enabled: 1
+    path: Assets/Scenes/2_IntroCutscene.unity
+    guid: 089d921e35b104ffb98a83a18348eb3e
+  - enabled: 1
+    path: Assets/Scenes/3_Hippocampus.unity
+    guid: 27efe2f2491c44ec290d2393bd82c5fb
+  - enabled: 1
     path: Assets/Scenes/4_Cerebellum.unity
     guid: 5131e27e00ce04a349b27a518afb1bbf
   - enabled: 1
     path: Assets/Scenes/5_Amygdala.unity
     guid: 321bd7eb285234fdbaa71c670c890ae2
+  - enabled: 1
+    path: Assets/Scenes/7_EndCredits.unity
+    guid: 4f5b5cc24b9a9485cb857897b795f3a1
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

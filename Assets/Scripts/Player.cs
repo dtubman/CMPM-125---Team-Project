@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using UnityEngine.Events;
 
 public class Player : MonoBehaviour
 {
@@ -20,6 +21,23 @@ public class Player : MonoBehaviour
     private Vector2 delayedMove;
     private bool delayedJump;
 
+    public bool CanDoubleJump { get; private set; }
+    private int jumpsUsed;
+    
+    public UnityEvent onDied;
+
+    private Vector3 respawnPoint;
+
+    public void Die()
+    {
+        onDied?.Invoke(); 
+    }
+    
+    public void UnlockDoubleJump()
+    {
+        CanDoubleJump = true;
+    }
+
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
@@ -37,16 +55,46 @@ public class Player : MonoBehaviour
         jumpAction.action.Disable();
     }
 
+    private void Start()
+    {
+        respawnPoint = transform.position;
+    }
+
+    public void SetCheckpoint(Vector3 point)
+    {
+        respawnPoint = point;
+    }
+
+    public void Respawn()
+    {
+        StopAllCoroutines();
+        delayedMove = Vector2.zero;
+        delayedJump = false;
+
+        controller.enabled = false;
+        transform.position = respawnPoint;
+        controller.enabled = true;
+
+        verticalVelocity = 0f;
+        jumpsUsed = 0;
+    }
+
     // Update is called once per frame
     void Update()
     {
         bool isGrounded = controller.isGrounded;
         if (isGrounded && verticalVelocity < 0)
+        {
             verticalVelocity = -2f;
+            jumpsUsed = 0;
+        }
+        else if (!isGrounded && jumpsUsed == 0)
+        {
+            jumpsUsed = 1; // walked off a ledge: counts as the first jump
+        }
 
         Vector2 moveInput = movementAction.action.ReadValue<Vector2>();
-
-        if (invertControls) 
+        if (invertControls)
             moveInput = -moveInput;
 
         bool jumpPressed = jumpAction.action.WasPressedThisFrame();
@@ -67,8 +115,12 @@ public class Player : MonoBehaviour
         Vector3 camRight = cam.right; camRight.y = 0f; camRight.Normalize();
         Vector3 direction = (camForward * moveInput.y + camRight * moveInput.x) * speed;
 
-        if (isGrounded && jumpPressed)
+        int maxJumps = CanDoubleJump ? 2 : 1;
+        if (jumpPressed && jumpsUsed < maxJumps)
+        {
             verticalVelocity = jump;
+            jumpsUsed++;
+        }
 
         verticalVelocity += gravity * Time.deltaTime;
         direction.y = verticalVelocity;
