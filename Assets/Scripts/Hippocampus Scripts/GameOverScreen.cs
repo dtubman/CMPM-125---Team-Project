@@ -1,12 +1,13 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+//I used Claude to help make this script
+
 public class GameOverScreen : MonoBehaviour
 {
     [SerializeField] private CanvasGroup panel;
     [SerializeField] private float fadeSeconds = 0.5f;
     [SerializeField] private Player player;
-    [SerializeField] private string menuSceneName = "1_Main Menu";
 
 
     private bool showing;
@@ -62,13 +63,18 @@ public class GameOverScreen : MonoBehaviour
 
     public void Retry()
     {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        StartCoroutine(LoadAfterDelay(SceneManager.GetActiveScene().name));
     }
 
     public void QuitToMenu()
-{
-    Time.timeScale = 1f;
-    SceneManager.LoadScene(menuSceneName);
-}
+    {
+        StartCoroutine(LoadAfterDelay("1_Main Menu"));
+    }
+
+    private System.Collections.IEnumerator LoadAfterDelay(string sceneName)
+    {
+        yield return new WaitForSecondsRealtime(0.15f);
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(sceneName);
+    }
 }
