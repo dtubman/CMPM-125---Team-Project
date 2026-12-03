@@ -6,8 +6,8 @@ using System.Collections;
 public class IntroCutScene : MonoBehaviour
 {
     public TMP_Text introText;
-    private float fadeTime = 5f;
-    private float readTime = 5f;
+    private float fadeTime = 3f;
+    private float readTime = 3f;
     public string nextScene = "3_Hippocampus";
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
