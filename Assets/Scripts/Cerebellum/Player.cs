@@ -22,6 +22,7 @@ public class Player : MonoBehaviour
     public float delayTime = 2f;
     public bool inDelayZone = false;
     public bool invertControls = false;
+    public float fallLimit = -10f;
 
     private bool dead;
     
@@ -101,6 +102,12 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (transform.position.y < fallLimit)
+        {
+            Respawn();
+            return;
+        }
+
         bool isGrounded = controller.isGrounded;
         if (isGrounded && verticalVelocity < 0)
         {
